@@ -1,8 +1,12 @@
-https://www.odoo.com/documentation/19.0/fr/developer/tutorials/server_framework_101/08_compute_onchange.html.
+https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html#reference-fields-compute
+
+https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/08_compute_onchange.html#inverse-function
+
+
 
 ---
 
-# 📘 Chapitre 8 : Computed Fields et Onchanges
+# ✅ Checklists – Calculer des champs et gérer les événements
 
 ---
 
@@ -95,7 +99,7 @@ def _onchange_garden(self):
 Dans `estate_property.py` :
 
 ```python
-from odoo import fapi
+from odoo import api
 
 total_area = fields.Float(
     compute="_compute_total_area",
@@ -142,23 +146,27 @@ Dans `estate_property_offer.py` :
 ```python
 from datetime import timedelta
 
-validity = fields.Integer(default=7)
+validity = fields.Integer(
+    default=7, 
+)
 date_deadline = fields.Date(
     compute="_compute_date_deadline",
-    inverse="_inverse_date_deadline",
+    inverse="_compute_validity",
     store=True
 )
 
-@api.depends("validity", "create_date")
+
+@api.depends("validity")
 def _compute_date_deadline(self):
     for record in self:
-        create_date = record.create_date or fields.Date.today()
+        create_date = (record.create_date.date() if record.create_date else fields.Date.today())
         record.date_deadline = create_date + timedelta(days=record.validity)
 
-def _inverse_date_deadline(self):
+@api.depends("date_deadline")
+def _compute_validity(self):
     for record in self:
-        create_date = record.create_date or fields.Date.today()
-        record.validity = (record.date_deadline - create_date).days
+        create_date = (record.create_date.date() if record.create_date else fields.Date.today())
+            record.validity = (record.date_deadline - create_date).days
 ```
 
 👉 Ajouter `validity` et `date_deadline` dans la **vue formulaire et liste des offres**.
@@ -174,7 +182,7 @@ Toujours dans `estate_property.py` :
 def _onchange_garden(self):
     if self.garden:
         self.garden_area = 10
-        self.garden_orientation = "North"
+        self.garden_orientation = "north"
     else:
         self.garden_area = 0
         self.garden_orientation = False

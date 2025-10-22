@@ -1,8 +1,8 @@
-https://www.odoo.com/documentation/19.0/fr/developer/tutorials/server_framework_101/04_securityintro.html
+https://www.odoo.com/documentation/19.0/developer/tutorials/restrict_data_access.html
 
 ---
 
-# 📘 Chapitre 4 : Sécurité – Introduction
+# ✅ Checklists – Sécuriser l’application
 
 ### 🎯 Objectif général
 

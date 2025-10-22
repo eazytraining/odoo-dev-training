@@ -1,6 +1,15 @@
+# -*- coding: utf-8 -*-
 {
-    'name': 'estate',
+    'name': 'Estate',
     'depends': ['base'],
+    'category': 'Tutorials',
+    'version': '1.0',
+    'summary': 'Real Estate Management',
+    'description': """
+    Module for managing real estate properties, offers, types, and tags.    
+    """,
+    'author': 'Anselme Gildas TCHASSEM BOUTCHOUANG',
+    'license': 'LGPL-3',
     'application': True,
     'data': [
         'security/ir.model.access.csv',
@@ -12,5 +21,5 @@
         'views/estate_property_tag_views.xml',
         'views/estate_property_offer_views.xml',
         'views/estate_menus.xml',
-    ],
+    ]
 }
